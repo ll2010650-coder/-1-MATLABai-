@@ -1,0 +1,15 @@
+# 防止泄露 API 密钥 / 本地配置
+*.env
+.env
+*apikey*
+*api_key*
+secrets.*
+ai_config.local.m
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# MATLAB 临时文件
+*.asv
+*.m~
