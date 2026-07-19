@@ -72,7 +72,10 @@ hasRun   = contains(s, ["运行", "执行", "跑一下", "跑一跑", "帮我跑
                         "帮我画", "画出", "画一个", "画一张", "画个"]);
 hasCheck = contains(s, ["检查", "检测"]) && contains(s, ["错", "语法", "代码", "文件"]);
 
-if hasErr && ~isempty(lasterror.message) %#ok<LERR>
+le = lasterror; %#ok<LERR>
+hasLastErr = ~isempty(le) && isfield(le, "message") && ~isempty(le.message);
+
+if hasErr && hasLastErr
     action = "err";
 elseif hasEdit && hasEditorFile()
     action = "edit";

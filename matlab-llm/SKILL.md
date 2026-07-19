@@ -78,6 +78,7 @@ test_llm
 - 多轮对话的正确写法：`[txt, completeOutput] = generate(chat, msgs); msgs = addResponseMessage(msgs, completeOutput);` —— `addResponseMessage` 需要 `generate` 的**第二个返回值**，不能直接传文本。
 - `addSystemMessage(msgs, name, content)` 需要三个参数（含说话人 name），主要用于 few-shot；普通系统提示词直接写在 `openAIChat(...)` 构造参数里即可。
 - 修改编辑器文件用 `doc = matlab.desktop.editor.getActive; doc.Text = newCode; doc.save;`；语法检测用 `mtree(file,"-file")` + `mtfind(t,"Kind","ERR")`，它比 checkcode 更适合判断纯语法错误。
+- R2024b 不支持函数调用结果直接点索引（如 `lasterror.message` 会报错），必须先赋值给变量再取字段。
 
 ## 进阶用法速查
 
