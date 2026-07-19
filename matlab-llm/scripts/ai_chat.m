@@ -49,7 +49,7 @@ while true
             try
                 [txt, completeOutput] = generate(chat, msgs);
                 msgs = addResponseMessage(msgs, completeOutput);
-                fprintf("AI: %s\n\n", txt);
+                fprintf("AI: %s\n\n", cleanMarkdown(txt));
             catch ME
                 fprintf("AI 请求失败: %s\n\n", ME.message);
             end
@@ -228,7 +228,7 @@ prompt = sprintf([ ...
     "错误信息: %s\n错误标识: %s\n调用栈:\n%s"], ...
     ME.message, ME.identifier, stackInfo);
 fprintf("AI 正在分析报错...\n\n");
-fprintf("=== AI 分析 ===\n%s\n\n", generate(chat, prompt));
+fprintf("=== AI 分析 ===\n%s\n\n", cleanMarkdown(generate(chat, prompt)));
 end
 
 function errMsg = checkFileErrors(filename)
@@ -246,6 +246,17 @@ function code = stripFences(txt)
 % 兜底：剥掉 AI 可能加上的 ```matlab ... ``` 代码块标记
 code = regexprep(txt, "^```\w*\s*", "");
 code = regexprep(code, "\s*```$", "");
+end
+
+function txt = cleanMarkdown(txt)
+% 清洗 AI 回复中的 Markdown 语法，使命令行显示为整洁纯文本
+txt = regexprep(txt, "\*\*(.+?)\*\*", "$1");                        % **加粗**
+txt = regexprep(txt, "(?<![\w*])\*([^*]+?)\*(?![\w*])", "$1");   % *斜体*（避开乘法 a*b）
+txt = regexprep(txt, "`([^`]*)`", "$1");                           % `代码`
+txt = regexprep(txt, "^#+\s*", "", "lineanchors");                 % # 标题
+txt = regexprep(txt, "^\s*[-*_]{3,}\s*\n", "", "lineanchors");    % --- 分隔线
+txt = regexprep(txt, "^\s*\|[\s\-:|]+\|\s*$", "", "lineanchors"); % 表格分隔行
+txt = strrep(txt, "|", "  ");                                       % 表格竖线转空格
 end
 
 function tf = confirmApply(question)
