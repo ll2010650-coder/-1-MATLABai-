@@ -259,6 +259,7 @@ txt = regexprep(txt, "`([^`]*)`", "$1");                           % `代码`
 txt = regexprep(txt, "^#+\s*", "", "lineanchors");                 % # 标题
 txt = regexprep(txt, "^\s*[-*_]{3,}\s*\n", "", "lineanchors");    % --- 分隔线
 txt = regexprep(txt, "^\s*\|[\s\-:|]+\|\s*$", "", "lineanchors"); % 表格分隔行
+txt = regexprep(txt, "^\s*[-*]\s+", "  · ", "lineanchors");       % -/* 列表符换成 ·
 txt = strrep(txt, "|", "  ");                                       % 表格竖线转空格
 end
 
